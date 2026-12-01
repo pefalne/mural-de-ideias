@@ -1,0 +1,41 @@
+{
+    "name": "pefalne/mural-de-ideias-api",
+    "description": "API do Mural de Ideias: quadro público de sugestões com votos, comentários e changelog.",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Pedro Alves"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "slim/slim": "^4.14",
+        "slim/psr7": "^1.7"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mural\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mural\\Testes\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "migrar": "php bin/migrar.php",
+        "semear": "php bin/migrar.php --semear",
+        "servir": "php -S 0.0.0.0:8080 -t public"
+    },
+    "config": {
+        "sort-packages": true,
+        "process-timeout": 0
+    }
+}

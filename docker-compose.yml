@@ -1,0 +1,45 @@
+# Ambiente local completo: PostgreSQL + API (PHP/Slim) + site (Vue).
+# Uso: docker compose up --build   ->  site em http://localhost:5173, API em http://localhost:8080
+services:
+  banco:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mural
+      POSTGRES_PASSWORD: mural
+      POSTGRES_DB: mural
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mural -d mural"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://mural:mural@banco:5432/mural
+      ADMIN_SENHA: ${ADMIN_SENHA:-admin123}
+      APP_SEGREDO: ${APP_SEGREDO:-segredo-so-para-desenvolvimento}
+      CORS_ORIGENS: ${CORS_ORIGENS:-http://localhost:5173}
+      LIMITE_ENVIOS_HORA: ${LIMITE_ENVIOS_HORA:-10}
+    ports:
+      - "8080:8080"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  dados-banco:

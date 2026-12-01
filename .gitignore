@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+vendor/
+
+# Builds e caches
+web/dist/
+.vite/
+.phpunit.cache/
+.phpunit.result.cache
+coverage/
+
+# Banco SQLite local
+api/var/
+*.sqlite
+
+# Variáveis de ambiente (nunca subir segredos)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
