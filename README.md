@@ -1,5 +1,7 @@
 # Mural de Ideias
 
+[![CI](https://img.shields.io/github/actions/workflow/status/pefalne/mural-de-ideias/ci.yml?branch=main&label=CI)](https://github.com/pefalne/mural-de-ideias/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/mural-de-ideias/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/mural-de-ideias/actions/workflows/codeql.yml) ![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4) ![Vue 3](https://img.shields.io/badge/Vue-3-42b883) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+
 Quadro público de sugestões para o seu produto, no estilo Canny ou Fider, só que seu e hospedado onde você quiser.
 
 Visitantes mandam ideias, votam e comentam sem precisar criar conta. O administrador muda o status de cada ideia (nova, planejada, em andamento, feita, recusada), e o que fica pronto aparece sozinho na página de **Novidades**, que funciona como changelog.
