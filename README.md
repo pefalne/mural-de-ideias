@@ -47,7 +47,7 @@ Na primeira subida a API aplica as migrações e insere 8 ideias de exemplo. O b
 
 ## Rodar sem Docker
 
-Precisa de PHP 8.3 ou mais novo (com `pdo_sqlite` e `mbstring`), Composer e Node 20.
+Precisa de PHP 8.4 ou mais novo (para rodar os testes; a API em si funciona no 8.3) (com `pdo_sqlite` e `mbstring`), Composer e Node 20.
 
 ```bash
 # API com SQLite em api/var/mural.sqlite
