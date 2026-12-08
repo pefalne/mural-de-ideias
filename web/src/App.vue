@@ -28,6 +28,7 @@ import { RouterLink, RouterView } from 'vue-router'
 
   <footer class="rodape recipiente">
     <span class="rotulo-mono">Mural de Ideias · código aberto (MIT)</span>
+    <a class="credito rotulo-mono" href="https://www.entrecho.com.br/?utm_source=mural-de-ideias&utm_medium=rodape" target="_blank" rel="noopener">Feito pela ENTRECHO</a>
   </footer>
 </template>
 
@@ -121,9 +122,20 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 
 .rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding-top: 24px;
   padding-bottom: 32px;
   border-top: 1px solid var(--linha);
+}
+.credito {
+  text-decoration: none;
+}
+.credito:hover {
+  color: var(--texto-2);
 }
 
 @media (max-width: 560px) {
